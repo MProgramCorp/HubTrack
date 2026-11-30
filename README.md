@@ -1,2 +1,86 @@
 # HubTrack
-Utilitário portátil para diagnóstico, gestão e segurança de portas USB e discos no Windows 10/11.
+
+HubTrack é um software utilitário portátil desenvolvido pela **MProgram Corp.** com o intuito de centralizar o diagnóstico, gerenciamento e segurança de portas USB e dispositivos de armazenamento no Windows, reunindo inspeção de topologia USB, limpeza de dispositivos fantasmas, detector de travas e ejeção segura, saúde S.M.A.R.T. com benchmark de disco, monitor serial, controle de energia e proteção USB Guard em uma interface gráfica moderna e responsiva.
+
+---
+
+## Pré-requisitos
+
+- **Sistema Operacional**: Windows 10 ou Windows 11 (64-bit). *(Obs: Em outras versões do Windows, o HubTrack não foi testado!)*
+- **Permissões**: Funciona normalmente em modo de usuário padrão; quando uma ação administrativa for necessária (como desinstalar drivers, alterar políticas de registro ou configurar Wake-on-USB), o aplicativo oferece a elevação sob demanda via UAC.
+
+O HubTrack é um executável nativo em C++20 100% portátil, sem dependências externas e sem instalador.
+
+---
+
+## Funcionalidades
+
+### Topologia & Descritores USB
+- **Mapa em Tempo Real**: Lista todos os dispositivos USB conectados com `VID:PID`, porta física, velocidade negociada (`USB 1.1` até `USB 3.2 / USB4`), orçamento de energia (`mA`) e detecção automática de gargalos.
+- **Comparador Antes vs. Depois (Snapshot)**: Capture um snapshot base para identificar instantaneamente dispositivos conectados, removidos ou que mudaram de porta/velocidade.
+- **Inspeção e Ações na Porta**: Visualize configurações, interfaces, endpoints e driver PnP, com opções diretas para **Reiniciar Porta (Cycle Port)**, **Reiniciar Driver PnP** e **Ejetar Unidade**.
+
+### Histórico & Fantasmas USB
+- **Gestão Completa do Registro USB**: Exibe tanto dispositivos conectados quanto dispositivos desconectados ("fantasmas") salvos no Windows.
+- **Limpeza Segura em Massa**: Seleção automática de fantasmas seguros com proteção contra desinstalação acidental de controladores raiz (`Protegido`) e periféricos de entrada ativos (`Entrada`).
+- **Ações em Lote**: Habilite, desabilite ou desinstale múltiplos dispositivos com confirmação explícita de segurança.
+
+### Travas & Ejeção Segura
+- **Unidades USB Ejetáveis**: Lista automaticamente pendrives e HDs externos conectados com ações em 1 clique para **Escanear Travas** ou **Ejetar com Segurança**.
+- **Detector de Travas de Arquivos e Volumes**: Identifica quais processos estão bloqueando um arquivo, pasta ou unidade (`PID` e nome do processo) e permite encerrá-los para liberar a exclusão ou ejeção.
+
+### Discos (S.M.A.R.T. & Benchmark)
+- **Painel S.M.A.R.T. Automático**: Consulta imediata da saúde do disco (NVMe, SATA e USB), temperatura, total de dados lidos/escritos, horas ligado, ciclos de energia e atributos traduzidos.
+- **Benchmark de Velocidade (Multithread)**: Teste não destrutivo com Direct I/O (`16 MB` a `256 MB`) em janela flutuante com acompanhamento passo a passo de leitura/escrita sequencial (`SEQ1M`) e aleatória 4K (`MB/s` e `IOPS`).
+
+### Portas COM & Serial
+- **Descoberta de Portas Seriais**: Detecta automaticamente adaptadores USB-Serial (`FTDI`, `CH340`, `CP210x`, Arduino, ESP32) com `VID:PID` e driver.
+- **Mini Serial Monitor Embutido**: Conecte, visualize logs em tempo real e envie comandos seriais com seleção de Baud Rate (`9600` até `921600`).
+
+### Energia & Wake-on-USB
+- **Controle de Wake-on-USB**: Consulta ao vivo via `powercfg` os dispositivos com permissão para acordar o computador da suspensão e permite ativar ou desativar individualmente.
+- **USB Selective Suspend**: Gerencie a suspensão seletiva de energia por dispositivo USB conectado.
+
+### Áudio & Vídeo (Isócrono)
+- **Diagnóstico de Banda Isócrona**: Identifica webcams (`UVC`) e interfaces de áudio (`UAC`) que utilizam endpoints isócronos e alerta em caso de contenção de banda no mesmo Hub/Controlador.
+
+### Segurança USB Guard
+- **Políticas Corporativas do Windows (HKLM)**: Ative ou desative rapidamente `USBSTOR` (armazenamento USB), `WriteProtect` (somente leitura) e políticas GPO para removíveis.
+- **Allowlist / Blocklist & Auditoria**: Controle dispositivos confiáveis e bloqueios por Hardware ID, acompanhe o histórico de auditoria e exporte relatórios completos em **JSON** ou **HTML**.
+
+---
+
+## Como usar
+
+1. Faça o download do [HubTrack v1.0.0](https://github.com/MProgramCorp/HubTrack/releases/tag/v1.0.0) (versão mais recente).
+2. Execute diretamente o arquivo `HubTrack.exe` — não requer instalação.
+3. Navegue pelos módulos no menu lateral esquerdo e utilize as ações contextuais no painel direito.
+
+---
+
+## Sugestões e Relato de Problemas
+
+Feedbacks para o projeto são sempre bem-vindos! Se você tiver alguma sugestão, melhoria ou encontrar algum problema:
+1. Abra uma **Issue** relatando o caso ou propondo uma nova funcionalidade.
+
+---
+
+## Contato
+
+- **Suporte**: [suporte@mprogram.com.br](mailto:suporte@mprogram.com.br)
+- **Sugestões e Contato Geral**: [contato@mprogram.com.br](mailto:contato@mprogram.com.br)
+- **Organização GitHub**: [MProgramCorp](https://github.com/MProgramCorp)
+
+---
+
+## Licença
+
+Todos os direitos reservados à **MProgram Corp.**
+
+## Notas de Lançamento
+
+Acompanhe o histórico completo de versões na aba [Releases](https://github.com/MProgramCorp/HubTrack/releases) do HubTrack.
+
+---
+
+Agradecemos pelo seu apoio contínuo ao **HubTrack**. Estamos comprometidos em oferecer a melhor experiência possível. Entre em contato conosco para sugestões ou feedback.
